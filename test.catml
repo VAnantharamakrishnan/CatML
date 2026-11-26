@@ -1,0 +1,6 @@
+Let lessthan = (Fix f.x : Int : (Int -> Bool) ->
+  Fun (y : Int) ->
+    If x = 0 Then Not (y = 0)
+    Else If y = 0 Then False
+    Else (f (x + -1)) (y + -1))
+In (lessthan 6) 5

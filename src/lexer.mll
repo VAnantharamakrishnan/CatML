@@ -2,7 +2,7 @@
 open Parser
 }
 
-let white = [' ' '\t']+
+let white = [' ' '\t' '\n' '\r']+
 let digit = ['0'-'9']
 let int = '-'? digit+
 let letter = ['a'-'z' 'A'-'Z']
@@ -23,6 +23,19 @@ rule read =
   | "If" { IF }
   | "Then" { THEN }
   | "Else" { ELSE }
+  | "And" { AND }
+  | "Or" { OR }
+  | "Not" { NOT }
+  | "First" { FIRST }
+  | "Second" { SECOND }
+  | "Fun" { FUN }
+  | "Fix" { FIX }
+  | "," { COMMA } (*For pairs*)
+  | "." { DOT } (*For fixpoints*)
+  | "->" { ARROW } (*For functions*)
+  | ":" { COLON } (*I had to add this for annotations*)
+  | "Int" { TYPE_INT } (*To handle types passed to functions*)
+  | "Bool" { TYPE_BOOL }
   | id { ID (Lexing.lexeme lexbuf) }
   | int { INT (int_of_string (Lexing.lexeme lexbuf)) }
   | eof { EOF }
