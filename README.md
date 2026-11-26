@@ -90,7 +90,7 @@ I worked alone. However, I did speak to Grayson on how to allow the parser to re
 I used Gen AI twice.
 i) To help debug issues with utop -> I wasn't sure how to run a CatML file on utop. Googling the solution initially did not help.
 ii) I was also a bit confused on how to use utop to call the type checker WITHOUT printing. The instructions for the assignment say you can call CatML.Lang.Bool for example where Lang is the lang.ml module name we've defined. I used Gen AI to understand how to call type_of_expr using utop to do the following:
-
+```
 let ast = CatML.Main.parse_file "examples/example.catml";;
 val ast : CatML.Lang.expr =
   CatML.Lang.Let ("x", CatML.Lang.Int 5,
@@ -99,24 +99,24 @@ val ast : CatML.Lang.expr =
 
  CatML.Lang.type_of_expr (CatML.Lang.empty_context, ast);;
 - : CatML.Lang.arith_type option = Some CatML.Lang.INT
-
+```
 (In hindsight I think I would've been able to figure this out on my own!)
 
 3. Did you make any design decisions that we should know about?
 
 All functions and fixpoints require annotations. For example, the factorial.catml program has been modified to: 
-
+```
 Let fact = Fix f. x : Int : Int ->
     If x = 0 Then 1
     Else x * f (x + -1)
 
 In fact 5
-
+```
 It now throws an error without annotations. I also had some trouble removing ambiguity when assigning precedence for function definitions that use tau1 -> tau2 -> tau3. In order to do (tau1 -> tau2) -> tau3, we require parentheses (because ARROW has right associativity). I added a rule in the parser for this:
-
+```
 | LPAREN; t = tau; RPAREN
   { t }
-
+```
 
 4. Did you implement any of the extra credit features? Briefly summarize your work.
 
